@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Matteo's Events enquiry concept | Nicxon</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color:#1d3022;background:#f3f7f1}
+    *{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:auto;padding:32px 20px 64px}
+    .eyebrow{font-size:.83rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#38634a}
+    h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.13}h1{font-size:clamp(2.3rem,6vw,4.5rem);margin:16px 0}
+    h2{font-size:1.8rem;margin:0 0 12px}p{line-height:1.55}.intro{max-width:650px;color:#4b5148}
+    .note{border-left:4px solid #679276;padding:10px 16px;background:#f1f8ed;margin:26px 0;font-size:.95rem}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:28px}
+    .card{background:#fff;border:1px solid #d9d5c8;border-radius:14px;padding:28px;box-shadow:0 12px 35px #2f25100b}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{display:block;font-size:.95rem;font-weight:650;margin-bottom:7px}
+    input,select,textarea{width:100%;min-height:48px;border:1px solid #a9aa9f;border-radius:7px;padding:11px;font:inherit;background:#fff;color:inherit}
+    textarea{min-height:100px;resize:vertical}.wide{grid-column:1/-1}button{background:#315d3b;color:#fff;border:0;border-radius:7px;padding:14px 20px;font:inherit;font-weight:700;cursor:pointer}
+    button:hover,button:focus-visible{background:#1e4028}.muted{color:#60665c;font-size:.94rem}.brief{white-space:pre-wrap;line-height:1.7;border-top:1px solid #e3dfd4;padding-top:14px;min-height:150px}
+    footer{margin-top:30px;color:#64675d;font-size:.92rem}a{color:#2c5534}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.card{padding:22px}form{grid-template-columns:1fr}.wide{grid-column:auto}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Nicxon · unofficial sales concept</div>
+  <h1>A clearer event enquiry for Matteo's</h1>
+  <p class="intro">A visitor can choose an event type, indoor or outdoor space, catering needs and a preferred date. The team then gets one brief to assess fit and confirm availability.</p>
+  <p class="note"><strong>Interactive example only.</strong> This page is not affiliated with Matteo's Events. It does not check availability, reserve a date or send information to Matteo's or Nicxon. Please use sample details.</p>
+  <div class="grid">
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Try the enquiry flow</h2>
+      <form id="enquiry">
+        <div><label for="type">Event type</label><select id="type" required><option value="">Choose an event</option><option>Corporate event</option><option>Social celebration</option><option>Wedding</option><option>Arts or culture show</option><option>Other event</option></select></div>
+        <div><label for="guests">Estimated guests</label><input id="guests" type="number" min="1" max="10000" placeholder="e.g. 30" required></div>
+        <div><label for="space">Space preference</label><select id="space" required><option value="">Choose one</option><option>Indoor</option><option>Outdoor</option><option>No preference</option></select></div>
+        <div><label for="catering">Catering</label><select id="catering" required><option value="">Choose one</option><option>Interested in catering</option><option>Venue only</option><option>Discuss with the team</option></select></div>
+        <div><label for="date">Preferred date</label><input id="date" type="date" required></div>
+        <div><label for="time">Preferred start time</label><input id="time" type="time"></div>
+        <div class="wide"><label for="notes">What should the team know?</label><textarea id="notes" placeholder="e.g. seating, access needs, or a second possible date"></textarea></div>
+        <div><label for="name">Contact name</label><input id="name" type="text" autocomplete="off" placeholder="Use a sample name" required></div>
+        <div><label for="contact">Email or phone</label><input id="contact" type="text" autocomplete="off" placeholder="Use sample details" required></div>
+        <div class="wide"><button type="submit">Preview the team brief</button></div>
+      </form>
+    </section>
+    <section class="card" aria-labelledby="brief-title">
+      <h2 id="brief-title">What the team sees</h2>
+      <p class="muted">The preview below is created in this browser. A real implementation would send it through the business's approved workflow.</p>
+      <div id="brief" class="brief" role="status" aria-live="polite">Fill in the sample enquiry to preview the structured brief.</div>
+    </section>
+  </div>
+  <footer>Concept prepared by <a href="https://nicxon.tech/">Nicxon</a>. No form data leaves this page.</footer>
+</main>
+<script>
+  const form = document.getElementById('enquiry');
+  const date = document.getElementById('date');
+  date.min = new Date().toISOString().slice(0, 10);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const value = (id) => document.getElementById(id).value.trim();
+    document.getElementById('brief').textContent = [
+      'Event: ' + value('type'),
+      'Space: ' + value('space'),
+      'Catering: ' + value('catering'),
+      'Preferred date: ' + value('date') + (value('time') ? ' at ' + value('time') : ''),
+      'Estimated guests: ' + value('guests'),
+      'Notes: ' + (value('notes') || 'None supplied'),
+      'Contact: ' + value('name') + ' · ' + value('contact'),
+      '',
+      'Status: enquiry preview only — nothing has been sent.'
+    ].join('\n');
+  });
+</script>
+</body>
+</html>
